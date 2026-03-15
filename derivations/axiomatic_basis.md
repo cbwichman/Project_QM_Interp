@@ -56,3 +56,61 @@ GRW is a dynamical collapse theory that replaces the Schrödinger equation with 
 In the limit $\lambda \rightarrow 0$ (no jumps), the evolution becomes purely unitary:
 $$ i \frac{\partial}{\partial t} |\psi(t)\rangle = H |\psi(t)\rangle $$
 consistent with standard QM.
+
+---
+
+## 2. No-Collapse Theories
+
+No-collapse theories maintain the universal validity of the linear Schrödinger equation (Statement B) and resolve the measurement problem by either denying completeness (A) or the necessity of a single definite outcome (C).
+
+### 2.1 Many-Worlds (Everettian) Interpretation (Deny Statement C: Definiteness)
+
+Many-Worlds, originally formulated by Everett (1957) as the "Relative State" formulation, postulates that only unitary Schrödinger evolution exists.
+
+**Axioms:**
+- **Axiom E1 (Universal Wavefunction):** The universe as a whole is described by a single wavefunction $|\Psi\rangle$ evolving unitarily according to Axiom 3 in `framework.md`.
+- **Axiom E2 (Branching via Entanglement):** When a quantum system $S$ interacts with an observer/apparatus $A$, the linearity of evolution leads to an entangled state:
+  $$ |\Psi\rangle = \sum_n c_n |\phi_n\rangle_S \otimes |A_n\rangle_A $$
+  Each term in the summation represents a "branch" of the universal wavefunction. In each branch, the observer $A$ perceives a definite outcome $n$, but all outcomes physically coexist in different branches.
+- **Axiom E3 (No Collapse):** There is no non-unitary collapse. The appearance of collapse is an indexical effect for observers localized within a single branch.
+
+**Mapping to Maudlin's Trilemma:**
+- **Accepts Statement A (Completeness):** $|\psi\rangle$ is the complete description.
+- **Accepts Statement B (Linearity):** Unitary evolution is universal.
+- **Denies Statement C (Definiteness):** All outcomes occur; there is no single definite outcome at the level of the universal wavefunction.
+
+---
+
+### 2.2 Bohmian Mechanics (Hidden Variables) (Deny Statement A: Completeness)
+
+Bohmian mechanics (or Pilot Wave Theory) adds particle positions as "hidden variables" to the wavefunction, providing a dual ontology.
+
+**Axioms:**
+- **Axiom B1 (Dual Ontology):** A quantum system is described by a pair $(|\psi\rangle, \mathbf{X})$, where $|\psi\rangle$ is the pilot wave and $\mathbf{X}(t) = (\mathbf{X}_1, \dots, \mathbf{X}_N)$ are the definite positions of the $N$ particles in 3D space.
+- **Axiom B2 (Pilot Wave Evolution):** $|\psi\rangle$ evolves according to the linear Schrödinger equation (Axiom 3).
+- **Axiom B3 (Guidance Equation):** The particle positions $\mathbf{X}_i(t)$ evolve deterministically according to the velocity field:
+  $$ \dot{\mathbf{X}}_i(t) = \frac{1}{m_i} \text{Im} \left. \frac{\nabla_i \psi(\mathbf{q}_1, \dots, \mathbf{q}_N, t)}{\psi(\mathbf{q}_1, \dots, \mathbf{q}_N, t)} \right|_{\mathbf{q}=\mathbf{X}} $$
+  where $\nabla_i$ is the gradient with respect to the $i$-th particle's coordinates.
+- **Axiom B4 (Quantum Equilibrium):** The probability distribution of particle positions at any time $t$ is $P(\mathbf{X}, t) = |\psi(\mathbf{X}, t)|^2$. This condition is preserved by the guidance equation (Equivariance).
+
+**Mapping to Maudlin's Trilemma:**
+- **Denies Statement A (Completeness):** $|\psi\rangle$ alone is not a complete description; particle positions $\mathbf{X}$ are required.
+- **Accepts Statement B (Linearity):** The wavefunction always evolves linearly.
+- **Accepts Statement C (Definiteness):** Particles have definite positions at all times.
+
+**Verification (Dimensional Analysis of Guidance Equation):**
+In natural units ($\hbar = 1, c = 1$):
+- $\dot{\mathbf{X}}_i$: Velocity, dimensionless ($[L]/[T] = [1]$).
+- $\nabla_i$: Inverse length ($[L]^{-1}$).
+- $m_i$: Mass, inverse length in natural units ($[M] = [L]^{-1}$).
+- $\psi$: Wavefunction.
+- RHS: $\frac{1}{m_i} \frac{\nabla_i \psi}{\psi} = \frac{1}{[L]^{-1}} [L]^{-1} \frac{[\psi]}{[\psi]} = [1]$.
+Dimensions match. ✓
+
+In SI units:
+- $\dot{\mathbf{X}}_i = [L T^{-1}]$.
+- $\hbar = [M L^2 T^{-1}]$.
+- $m_i = [M]$.
+- $\nabla_i \psi / \psi = [L]^{-1}$.
+- RHS: $\frac{\hbar}{m_i} [L]^{-1} = \frac{[M L^2 T^{-1}]}{[M]} [L]^{-1} = [L T^{-1}]$.
+Dimensions match. ✓
