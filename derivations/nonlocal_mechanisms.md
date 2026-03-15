@@ -40,6 +40,26 @@ The non-locality is "hidden" in the configuration space $\mathcal{Q} = \mathbb{R
 
 This dependence is instantaneous: a change in the potential $V_2$ affecting $\Psi$ immediately changes $\nabla_1 \Psi$ everywhere in configuration space, and thus changes $\dot{\mathbf{X}}_1$.
 
-## Part 2: GRW Spontaneous Collapse (Placeholder for Task 2)
+## Part 2: GRW Spontaneous Collapse
 
-[To be detailed in Task 2]
+### 2.1 The Stochastic Jump Process
+
+The Ghirardi-Rimini-Weber (GRW) theory proposes that each particle in a system is subject to spontaneous, random localization "hits". For a wavefunction $\Psi(\mathbf{x}_1, \dots, \mathbf{x}_N, t)$, the evolution consists of:
+1. Linear, unitary Schrodinger evolution between hits.
+2. Sudden, non-unitary localization hits: $\Psi \to \frac{L_i(\mathbf{q}) \Psi}{\|L_i(\mathbf{q}) \Psi\|}$
+where $L_i(\mathbf{q})$ is a Gaussian localization operator on particle $i$ at position $\mathbf{q}$.
+
+### 2.2 Instantaneous Localization and Bell Tests
+
+For an entangled singlet state $\Psi = \frac{1}{\sqrt{2}} (\phi_1(x_1)\phi_0(x_2) - \phi_0(x_1)\phi_1(x_2))$, where $\phi_1$ and $\phi_0$ are spatially separated packets:
+
+If particle 1 undergoes a hit at position $q \approx 1$ (near the packet $\phi_1$), the localization operator $L_1(q)$ effectively picks out the $\phi_1(x_1)$ component and suppresses the $\phi_0(x_1)$ component.
+
+Because the state is entangled, the localization of particle 1 *instantaneously* localizes particle 2 into the state $\phi_0(x_2)$, since the term $\phi_0(x_1)\phi_1(x_2)$ is suppressed. The state collapses to a product state:
+$$ \Psi \xrightarrow{\text{hit on 1}} \phi_1(x_1) \phi_0(x_2) $$
+
+This physical collapse occurs spontaneously, without any observer. In a Bell test, if a hit occurs before the measurement, the entanglement is destroyed and the correlation becomes local. However, for a sufficiently low hit rate (as in standard GRW), the entanglement is preserved for microscopic systems long enough to observe CHSH violations.
+
+### 2.3 Non-locality Mechanism
+
+The non-locality in GRW is manifest in the *jump rule*: the probability of a hit on particle $i$ at position $\mathbf{q}$ depends on the *full* configuration-space wavefunction $\Psi$. Consequently, a hit on one particle instantaneously updates the "available" states for all other entangled particles across arbitrary distances.

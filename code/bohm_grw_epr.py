@@ -107,6 +107,159 @@ def simulate_bohmian_epr():
     
     return corr
 
+def simulate_grw_epr():
+    """
+    Simulate GRW spontaneous collapse for two entangled particles.
+    Initial state: \Psi = 1/sqrt(2) * (phi1(x1)phi0(x2) - phi0(x1)phi1(x2))
+    """
+    
+    # Parameters
+    hbar = 1.0
+    sigma = 0.5
+    a_grw = 0.5 # Localization width
+    lambda_grw = 1.0 # Hit rate per particle
+    
+    def phi_gauss(x, x0, s):
+        return (1.0 / (2 * np.pi * s**2)**0.25) * np.exp(-(x - x0)**2 / (4 * s**2))
+
+    # We represent the wavefunction as a sum of two terms: c1 * phi_a(x1) * phi_b(x2) + c2 * phi_c(x1) * phi_d(x2)
+    # Initially: c1=1/sqrt(2), a=1, b=-1, c=-1, d=1
+    state = {
+        'c': np.array([1.0/np.sqrt(2), -1.0/np.sqrt(2)]),
+        'x1': np.array([1.0, -1.0]),
+        'x2': np.array([-1.0, 1.0]),
+        's1': np.array([sigma, sigma]),
+        's2': np.array([sigma, sigma])
+    }
+
+    def normalize(state):
+        # Calculate norm squared: sum_i sum_j ci* cj * <phi_i1|phi_j1> * <phi_i2|phi_j2>
+        norm_sq = 0
+        n = len(state['c'])
+        for i in range(n):
+            for j in range(n):
+                # Overlap of Gaussians: <phi(x0, s) | phi(x1, s)>
+                # assuming s is same for now to simplify
+                # integral dx exp(-(x-x0)^2/4s^2) exp(-(x-x1)^2/4s^2) / sqrt(2pi s^2)
+                # = exp(-(x0-x1)^2 / 8s^2)
+                overlap1 = np.exp(-(state['x1'][i] - state['x1'][j])**2 / (4 * (state['s1'][i]**2 + state['s1'][j]**2))) * np.sqrt(2 * state['s1'][i] * state['s1'][j] / (state['s1'][i]**2 + state['s1'][j]**2))
+                overlap2 = np.exp(-(state['x2'][i] - state['x2'][j])**2 / (4 * (state['s2'][i]**2 + state['s2'][j]**2))) * np.sqrt(2 * state['s2'][i] * state['s2'][j] / (state['s2'][i]**2 + state['s2'][j]**2))
+                norm_sq += np.conj(state['c'][i]) * state['c'][j] * overlap1 * overlap2
+        
+        state['c'] = state['c'] / np.sqrt(np.real(norm_sq))
+        return state
+
+    def apply_hit(state, particle_idx, q_hit):
+        # Operator L_i(q) = exp(-(xi - q)^2 / 2a^2) / (a sqrt(2pi))
+        # When applied to phi(x, x0, s), it results in a new Gaussian
+        # phi' ~ exp(-(x-q)^2/2a^2) exp(-(x-x0)^2/4s^2)
+        # = exp( - [ 2s^2(x-q)^2 + a^2(x-x0)^2 ] / 4s^2 a^2 )
+        # New center x' = (2s^2 q + a^2 x0) / (2s^2 + a^2)
+        # New width s' = s a / sqrt(2s^2 + a^2)
+        # New coefficient has a factor exp(-(q-x0)^2 / (2a^2 + 4s^2))
+        
+        n = len(state['c'])
+        new_c = []
+        new_x1 = []
+        new_x2 = []
+        new_s1 = []
+        new_s2 = []
+        
+        for i in range(n):
+            if particle_idx == 1:
+                x0 = state['x1'][i]
+                s0 = state['s1'][i]
+                
+                # New parameters
+                denom = 2*s0**2 + a_grw**2
+                x_new = (2*s0**2 * q_hit + a_grw**2 * x0) / denom
+                s_new = s0 * a_grw / np.sqrt(denom)
+                
+                # Prefactor from Gaussian multiplication
+                factor = np.exp(-(q_hit - x0)**2 / (2 * denom))
+                
+                new_c.append(state['c'][i] * factor)
+                new_x1.append(x_new)
+                new_s1.append(s_new)
+                new_x2.append(state['x2'][i])
+                new_s2.append(state['s2'][i])
+            else:
+                x0 = state['x2'][i]
+                s0 = state['s2'][i]
+                
+                denom = 2*s0**2 + a_grw**2
+                x_new = (2*s0**2 * q_hit + a_grw**2 * x0) / denom
+                s_new = s0 * a_grw / np.sqrt(denom)
+                
+                factor = np.exp(-(q_hit - x0)**2 / (2 * denom))
+                
+                new_c.append(state['c'][i] * factor)
+                new_x1.append(state['x1'][i])
+                new_s1.append(state['s1'][i])
+                new_x2.append(x_new)
+                new_s2.append(s_new)
+        
+        new_state = {
+            'c': np.array(new_c),
+            'x1': np.array(new_x1),
+            'x2': np.array(new_x2),
+            's1': np.array(new_s1),
+            's2': np.array(new_s2)
+        }
+        return normalize(new_state)
+
+    # Time evolution
+    dt = 0.1
+    t_max = 10.0
+    t_points = np.arange(0, t_max, dt)
+    
+    # Track CHSH parameter (simplified: just track concurrence or purity)
+    # For this 2-term state, if |c1| -> 1, it's a product state.
+    # Concurrence C = 2 * |c1 * c2| * Overlap
+    # Wait, CHSH S depends on measurement settings. 
+    # Let's just monitor the "Entanglement weight"
+    entanglement_history = []
+    
+    curr_state = normalize(state)
+    
+    for t in t_points:
+        # Prob of hit for particle 1 and 2
+        prob_hit = lambda_grw * dt
+        
+        for p_idx in [1, 2]:
+            if np.random.rand() < prob_hit:
+                # Choose hit location q
+                # Simplified: sample from the current distribution rho(x)
+                # rho(x) = sum_i |ci|^2 |phi_i(x)|^2 + interference
+                # We sample from one of the centers x_i with prob |ci|^2
+                probs = np.abs(curr_state['c'])**2
+                probs /= np.sum(probs)
+                idx = np.random.choice(len(probs), p=probs)
+                if p_idx == 1:
+                    q_hit = np.random.normal(curr_state['x1'][idx], curr_state['s1'][idx])
+                else:
+                    q_hit = np.random.normal(curr_state['x2'][idx], curr_state['s2'][idx])
+                
+                curr_state = apply_hit(curr_state, p_idx, q_hit)
+                print(f"Hit at t={t:.1f} on particle {p_idx} at q={q_hit:.2f}")
+
+        # Measure entanglement: 2 * |c1 * c2| (assuming overlaps are small)
+        c1 = curr_state['c'][0]
+        c2 = curr_state['c'][1]
+        weight = 2 * np.abs(c1 * c2)
+        entanglement_history.append(weight)
+
+    print(f"Final Entanglement Weight: {entanglement_history[-1]:.4f}")
+    if entanglement_history[-1] < 0.1:
+        print("Entanglement significantly decayed due to spontaneous collapse.")
+    else:
+        print("Entanglement persisted (low hit rate).")
+    
+    return entanglement_history
+
 if __name__ == "__main__":
+    print("--- Bohmian Simulation ---")
     simulate_bohmian_epr()
+    print("\n--- GRW Simulation ---")
+    simulate_grw_epr()
 
