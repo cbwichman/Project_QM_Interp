@@ -20,11 +20,11 @@ Physical observables are represented by linear Hermitean operators $A$ acting on
 - Eigenvalues $a_n$ are real and represent possible measurement outcomes.
 
 ### Axiom 3: Unitary Evolution (Schrödinger Equation)
-The time evolution of a closed quantum system is governed by the linear Schrödinger equation:
-$$ i \hbar \frac{\partial}{\partial t} |\psi(t)\rangle = H |\psi(t)\rangle $$
+The time evolution of a closed quantum system is governed by the linear Schrödinger equation (in natural units $\hbar = 1$):
+$$ i \frac{\partial}{\partial t} |\psi(t)\rangle = H |\psi(t)\rangle $$
 where $H$ is the Hamiltonian operator (the observable for total energy).
-In natural units ($\hbar = 1$):
-$$ i \frac{\partial}{\partial t} |\psi(t)\rangle = H |\psi(t)\rangle \implies |\psi(t)\rangle = e^{-iHt} |\psi(0)\rangle $$
+The solution is:
+$$ |\psi(t)\rangle = e^{-iHt} |\psi(0)\rangle $$
 The evolution operator $U(t) = e^{-iHt}$ is unitary ($U^\dagger U = I$), preserving the norm of $|\psi\rangle$.
 
 ### Axiom 4: The Born Rule

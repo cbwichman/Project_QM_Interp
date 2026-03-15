@@ -16,6 +16,7 @@ This research roadmap details the steps for a technical comparison of major quan
 ### Phase 1: Axiomatic Foundation
 
 **Goal:** Establish a unified mathematical framework and identify core axioms.
+**Plans:** 2 plans
 **Depends on:** Nothing (first phase)
 **Requirements:** [DERV-01, DERV-02]
 **Success Criteria:**
@@ -53,7 +54,11 @@ This research roadmap details the steps for a technical comparison of major quan
 
 | Phase | Plans Complete | Status | Completed |
 | ----- | -------------- | ------- | ---------- |
-| 1 | 0/TBD | Not started | - |
+| 1 | 0/2 | Planned | - |
 | 2 | 0/TBD | Not started | - |
 | 3 | 0/TBD | Not started | - |
 | 4 | 0/TBD | Not started | - |
+
+Plans for Phase 1:
+- [ ] 01-01-PLAN.md -- Unified Mathematical Framework & Measurement Problem
+- [ ] 01-02-PLAN.md -- Axiomatic Mapping of Interpretations

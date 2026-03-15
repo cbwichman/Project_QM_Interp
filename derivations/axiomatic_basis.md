@@ -88,7 +88,7 @@ Bohmian mechanics (or Pilot Wave Theory) adds particle positions as "hidden vari
 **Axioms:**
 - **Axiom B1 (Dual Ontology):** A quantum system is described by a pair $(|\psi\rangle, \mathbf{X})$, where $|\psi\rangle$ is the pilot wave and $\mathbf{X}(t) = (\mathbf{X}_1, \dots, \mathbf{X}_N)$ are the definite positions of the $N$ particles in 3D space.
 - **Axiom B2 (Pilot Wave Evolution):** $|\psi\rangle$ evolves according to the linear Schrödinger equation (Axiom 3).
-- **Axiom B3 (Guidance Equation):** The particle positions $\mathbf{X}_i(t)$ evolve deterministically according to the velocity field:
+- **Axiom B3 (Guidance Equation):** The particle positions $\mathbf{X}_i(t)$ evolve deterministically according to the velocity field (in natural units $\hbar = 1$):
   $$ \dot{\mathbf{X}}_i(t) = \frac{1}{m_i} \text{Im} \left. \frac{\nabla_i \psi(\mathbf{q}_1, \dots, \mathbf{q}_N, t)}{\psi(\mathbf{q}_1, \dots, \mathbf{q}_N, t)} \right|_{\mathbf{q}=\mathbf{X}} $$
   where $\nabla_i$ is the gradient with respect to the $i$-th particle's coordinates.
 - **Axiom B4 (Quantum Equilibrium):** The probability distribution of particle positions at any time $t$ is $P(\mathbf{X}, t) = |\psi(\mathbf{X}, t)|^2$. This condition is preserved by the guidance equation (Equivariance).
