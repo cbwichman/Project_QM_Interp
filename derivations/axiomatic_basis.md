@@ -112,5 +112,25 @@ In SI units:
 - $\hbar = [M L^2 T^{-1}]$.
 - $m_i = [M]$.
 - $\nabla_i \psi / \psi = [L]^{-1}$.
-- RHS: $\frac{\hbar}{m_i} [L]^{-1} = \frac{[M L^2 T^{-1}]}{[M]} [L]^{-1} = [L T^{-1}]$.
 Dimensions match. ✓
+
+---
+
+## 3. Synthesis: Comparative Axiomatic Table
+
+The following table summarizes the formal axiomatic landscape of the major quantum interpretations in the context of Maudlin's Trilemma.
+
+| Interpretation | Ontological Primitive | Evolution | Denies Trilemma Statement | Classicality Mechanism |
+|----------------|-----------------------|-----------|----------------------------|------------------------|
+| **Copenhagen** | Wavefunction $|\psi\rangle$ | Unitary + Projection | **B (Linearity)** | Classical measurement |
+| **GRW**        | Wavefunction $|\psi\rangle$ | Stochastic, Non-linear | **B (Linearity)** | Dynamical collapse |
+| **Many-Worlds**| Universal $|\Psi\rangle$ | Purely Unitary | **C (Definiteness)** | Decoherence + Branching |
+| **Bohmian**    | Wavefunction + Particles | Unitary + Deterministic | **A (Completeness)** | Definite particle positions |
+
+### Summary of Solutions to the Measurement Problem:
+
+1.  **Collapse Theories (Copenhagen, GRW)** resolve the problem by modifying the Schrödinger equation (rejecting Statement B).
+2.  **Many-Worlds** resolves the problem by allowing for all macroscopic outcomes to exist (rejecting Statement C).
+3.  **Bohmian Mechanics** resolves the problem by adding extra variables that ensure a single definite outcome is tracked (rejecting Statement A).
+
+Each interpretation is mathematically consistent within its own axiomatic framework but makes different claims about the fundamental nature of reality and the completeness of the wavefunction description.
