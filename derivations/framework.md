@@ -52,3 +52,45 @@ $$ U^\dagger U = e^{iHt} e^{-iHt} = e^{0} = I $$
 Normalization check:
 $$ \langle \psi(t) | \psi(t) \rangle = \langle \psi(0) | U^\dagger U | \psi(0) \rangle = \langle \psi(0) | I | \psi(0) \rangle = 1 $$
 Unitarity is preserved.
+
+---
+
+## 3. The Measurement Problem: Maudlin's Trilemma
+
+Maudlin (1995) identifies the "measurement problem" as a mutual inconsistency between three claims:
+
+1.  **Statement A (Completeness)**: The wavefunction $|\psi\rangle$ provides a complete description of the physical system.
+2.  **Statement B (Linearity)**: The wavefunction $|\psi\rangle$ always evolves according to the linear Schrödinger equation (Axiom 3).
+3.  **Statement C (Definiteness)**: Measurements always have definite outcomes.
+
+### Formal Proof of Inconsistency
+
+Consider a system $S$ and an apparatus $M$.
+The initial state of the system is a superposition of eigenstates $|s_n\rangle$ of some observable $A$:
+$$ |\psi_S\rangle = \sum_n c_n |s_n\rangle $$
+The initial state of the apparatus is $|M_0\rangle$ ("ready").
+
+If **Statement B** holds, the evolution of the combined system $S + M$ is unitary and linear:
+$$ |\Psi_{init}\rangle = |\psi_S\rangle \otimes |M_0\rangle = \left( \sum_n c_n |s_n\rangle \right) \otimes |M_0\rangle $$
+$$ |\Psi_{final}\rangle = U |\Psi_{init}\rangle = \sum_n c_n U(|s_n\rangle \otimes |M_0\rangle) = \sum_n c_n (|s_n\rangle \otimes |M_n\rangle) $$
+where $|M_n\rangle$ are states where the apparatus indicates outcome $n$.
+
+If **Statement A** holds, $|\Psi_{final}\rangle$ is the *complete* physical description of the system.
+However, $|\Psi_{final}\rangle$ is an entangled superposition of different macroscopic outcomes.
+
+If **Statement C** holds, a measurement must result in a *single* definite outcome $n = k$, implying the state should be $|s_k\rangle \otimes |M_k\rangle$.
+
+**Contradiction:**
+Since $\sum_n c_n (|s_n\rangle \otimes |M_n\rangle) \neq |s_k\rangle \otimes |M_k\rangle$ for any fixed $k$ (provided at least two $c_n \neq 0$), the three statements are mutually inconsistent.
+
+### Special Case: Schrödinger's Cat
+- System: Radioactive atom ($|1\rangle$: not decayed, $|0\rangle$: decayed).
+- Apparatus: Cat ($|L\rangle$: live, $|D\rangle$: dead).
+- Initial state: $\frac{1}{\sqrt{2}}(|1\rangle + |0\rangle) \otimes |L\rangle$.
+- Linear evolution (B): $\frac{1}{\sqrt{2}}(|1\rangle \otimes |L\rangle + |0\rangle \otimes |D\rangle)$.
+- If (A) is complete, the cat is neither alive nor dead.
+- If (C) is true, we always observe a live or dead cat.
+- The inconsistency forces a choice:
+    - Deny (A): Hidden variables (e.g., Bohmian mechanics).
+    - Deny (B): Wavefunction collapse (e.g., Copenhagen, GRW).
+    - Deny (C): Many-worlds (e.g., Everett).
