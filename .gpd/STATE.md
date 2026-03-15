@@ -9,13 +9,13 @@ See: .gpd/PROJECT.md
 
 ## Current Position
 
-**Current Phase:** 01
-**Current Phase Name:** axiomatic-foundation
+**Current Phase:** 02
+**Current Phase Name:** formalism-and-paradoxes
 **Total Phases:** 4
-**Current Plan:** 01-02
-**Total Plans in Phase:** 2
+**Current Plan:** 02-04
+**Total Phases in Phase:** 4
 **Status:** Phase complete — ready for verification
-**Last Activity:** Phase 01 complete
+**Last Activity:** Plan 02-04 complete
 
 **Progress:** [██████████] 100%
 
@@ -35,11 +35,15 @@ None yet.
 
 | Label | Duration | Tasks | Files |
 | ----- | -------- | ----- | ----- |
-| -     | -        | -     | -     |
-
-## Accumulated Context
 | Phase 01 P01-01 | 15 | 2 tasks | - files |
 | Phase 01 P01-02 | 25 | 3 tasks | - files |
+| Phase 02 P01 | 45 min | 2 tasks | 2 files |
+| Phase 02 P02 | 45 min | 2 tasks | 2 files |
+| Phase 02 P03 | 45 min | 2 tasks | 3 files |
+| Phase 02 P04 | 45 min | 2 tasks | 3 files |
+| Phase 02 P04 | 45 min | 2 tasks | 4 files |
+
+## Accumulated Context
 
 ### Decisions
 
@@ -55,6 +59,7 @@ None yet.
 - Fourier convention: 2pi_in_dk
 - Natural units: hbar=c=1
 - Coordinate system: Cartesian
+- Spin basis: z-axis
 - State normalization: normalized_to_unity
 - Index positioning: Greek: 0..3, Latin: 1..3
 - Commutation convention: canonical
