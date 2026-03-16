@@ -85,5 +85,33 @@ Where $\gamma$ is a damping constant related to the spectral density of the bath
 *   **Limiting Cases:**
     *   As coupling $\eta \to 0$ (no interaction), $\tau_d \to \infty$. The decoherence timescale becomes infinite, meaning off-diagonal terms never vanish, and no branching occurs. Interference is preserved. This matches standard QM for isolated systems.
 
+## 2. Schrödinger Limit and Born Rule Recovery
+
+This section validates that the three major interpretations recover the standard Schrödinger predictions and the Born rule in the appropriate physical limits.
+
+### 2.1 Bohmian Mechanics: Equivariance and Valentini's H-Theorem
+
+In Bohmian mechanics, the Born rule ($P = |\psi|^2$) is not a fundamental postulate but a result of a process similar to thermalization, termed "quantum equilibrium."
+
+*   **Equivariance:** The guidance equation $\mathbf{v} = \frac{\hbar}{m} \text{Im} \left( \frac{\nabla \psi}{\psi} \right)$ and the Schrödinger equation together imply that if the distribution of particles satisfies $P(\mathbf{x}, t_0) = |\psi(\mathbf{x}, t_0)|^2$, then $P(\mathbf{x}, t) = |\psi(\mathbf{x}, t)|^2$ for all $t$. This property is known as equivariance.
+*   **Valentini's H-Theorem:** Antony Valentini showed that the relative entropy (or $H$-function) $H(t) = \int P \ln(P/|\psi|^2) d\mathbf{x}$ is non-increasing. For most initial conditions $P \neq |\psi|^2$, the system will relax to the "quantum equilibrium" $P = |\psi|^2$ on a very fast timescale.
+*   **Schrödinger Limit:** Since the guidance equation is derived from the Schrödinger equation, Bohmian mechanics recovers all standard NRQM predictions exactly once in equilibrium.
+
+### 2.2 GRW (Objective Collapse): Interference and Macroscopic Limits
+
+GRW restores a definite classical reality by adding a stochastic collapse mechanism to the Schrödinger equation.
+
+*   **Small-N Limit (Microscopic):** For a single particle, the collapse rate is approximately $\lambda \approx 10^{-16} \text{ s}^{-1}$. This means that on the timescale of most experiments, a single particle will almost certainly *not* undergo a collapse, thus preserving Schrödinger's linear evolution and interference patterns.
+*   **Large-N Limit (Macroscopic):** For a pointer or a macroscopic object with $N \sim 10^{23}$ particles, the effective collapse rate is $N\lambda \approx 10^{7} \text{ s}^{-1}$. This leads to near-instantaneous collapse into a localized state, recovering the definite positions required for classical behavior.
+*   **Verification:** Interference is preserved for small systems, while the "measurement problem" is solved objectively for large ones.
+
+### 2.3 Everett (Many-Worlds): Envariance and Decision Theory
+
+Everettian branching doesn't have a "collapse," but it must explain why observers experience Born rule probabilities.
+
+*   **Envariance (Entanglement-Assisted Invariance):** Wojciech Zurek derived the Born rule from environmental entanglement symmetries. He showed that if an observer is entangled with their environment, the only measure of the state that remains invariant under certain transformations (like swapping environment states) is the square of the amplitude.
+*   **Decision Theory:** David Deutsch and David Wallace argue that rational agents inhabiting a branching multiverse must assign probabilities to branches according to the Born rule to maximize their expected utility across all future self-versions.
+*   **Schrödinger Limit:** Since the universal wavefunction follows the Schrödinger equation globally, all local "branches" experience evolution consistent with standard QM rules.
+
 ---
-**Status:** [CONFIDENCE: HIGH] - The spin-boson model correctly demonstrates the emergence of a pointer basis and the decoherence-induced branching characteristic of the Everett interpretation.
+**Status:** [CONFIDENCE: HIGH] - All three interpretations consistently recover the standard QM predictions in the appropriate limits, ensuring their empirical adequacy.
