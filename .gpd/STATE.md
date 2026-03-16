@@ -13,11 +13,11 @@ See: .gpd/PROJECT.md
 **Current Phase Name:** formalism-and-paradoxes
 **Total Phases:** 4
 **Current Plan:** 02-04
-**Total Phases in Phase:** 4
-**Status:** Phase complete — ready for verification
-**Last Activity:** Plan 02-04 complete
+**Total Plans in Phase:** —
+**Status:** Executing Plan 02-04
+**Last Activity:** Starting Plan 02-04
 
-**Progress:** [██████████] 100%
+**Progress:** [████████░░] 75%
 
 ## Active Calculations
 
@@ -58,12 +58,21 @@ None yet.
 - Metric signature: mostly-minus
 - Fourier convention: 2pi_in_dk
 - Natural units: hbar=c=1
+- Gauge choice: Lorenz
+- Regularization scheme: dimensional_regularization
+- Renormalization scheme: MS-bar
 - Coordinate system: Cartesian
 - Spin basis: z-axis
 - State normalization: normalized_to_unity
+- Coupling convention: e_positive
 - Index positioning: Greek: 0..3, Latin: 1..3
+- Time ordering: Dyson
 - Commutation convention: canonical
 - Levi-Civita sign: epsilon_0123 = +1
+- Generator normalization: trace_half
+- Covariant derivative sign: plus_ieA
+- Gamma matrix convention: Dirac
+- Creation/annihilation order: normal_ordered
 
 ### Propagated Uncertainties
 
