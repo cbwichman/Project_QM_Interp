@@ -1,0 +1,111 @@
+{
+  "experimental": {
+    "enableAgents": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/cwichman/.gpd/venv/bin/python .gemini/hooks/check_update.py"
+          }
+        ]
+      }
+    ]
+  },
+  "policyPaths": [
+    "/Users/cwichman/Documents/GPD/Project_QM_Interp/.gemini/policies"
+  ],
+  "mcpServers": {
+    "gpd-conventions": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.conventions_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-errors": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.errors_mcp"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-patterns": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.patterns_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-protocols": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.protocols_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-skills": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.skills_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-state": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.state_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-verification": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "gpd.mcp.servers.verification_server"
+      ],
+      "env": {
+        "LOG_LEVEL": "WARNING"
+      },
+      "trust": true
+    },
+    "gpd-arxiv": {
+      "command": "/Users/cwichman/.gpd/venv/bin/python",
+      "args": [
+        "-m",
+        "arxiv_mcp_server"
+      ],
+      "trust": true
+    }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/cwichman/.gpd/venv/bin/python .gemini/hooks/statusline.py"
+  }
+}

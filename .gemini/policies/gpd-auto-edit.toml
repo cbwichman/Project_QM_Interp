@@ -1,0 +1,20 @@
+# Managed by Get Physics Done (GPD).
+#
+# Policy Engine rules that auto-approve the narrow set of shell commands
+# GPD's bootstrap workflows rely on. The runtime CLI bridge validates the
+# install contract and pins the active runtime before dispatching to the
+# shared CLI implementation.
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = [
+  '/Users/cwichman/.gpd/venv/bin/python -m gpd.runtime_cli --runtime gemini --config-dir ./.gemini --install-scope local',
+  'git init',
+  'mkdir -p .gpd',
+  'mkdir -p .gpd/research',
+  'printf ''%s\n'' "$PROJECT_CONTRACT_JSON"'
+]
+decision = "allow"
+priority = 350
+modes = ["autoEdit"]
+allow_redirection = true

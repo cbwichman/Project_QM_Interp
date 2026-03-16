@@ -1,0 +1,97 @@
+# Source frontmatter preserved for parity:
+# name: gpd:health
+# argument-hint: "[--fix]"
+description = "Run project health checks and optionally auto-fix issues"
+context_mode = "project-required"
+prompt = '''
+<gemini_runtime_notes>
+Gemini shell compatibility:
+- When shell steps call the GPD CLI, use /Users/cwichman/.gpd/venv/bin/python -m gpd.runtime_cli --runtime gemini --config-dir ./.gemini --install-scope local instead of the ambient `gpd` on PATH.
+- Gemini policy checks are syntactic in headless auto-edit mode. Prefer direct commands and reason over stdout instead of wrapping approved commands in shell variables, `$(...)`, heredocs, or extra chained blocks.
+- Keep contract JSON in-memory or under `.gpd/`. Do not write approved contracts to `/tmp`.
+</gemini_runtime_notes>
+
+
+<!-- Tool names and @ includes are platform-specific. The installer translates paths for your runtime. -->
+<!-- Allowed-tools are runtime-specific. Other platforms may use different tool interfaces. -->
+
+<objective>
+Run comprehensive project health checks and optionally auto-fix detected issues.
+
+Checks include: environment, project structure, storage-path policy, state validity, compaction, roadmap consistency, orphaned phase directories, convention lock integrity, plan frontmatter, latest return envelope, config.json validity, checkpoint tags, and git status.
+
+Use `--fix` to automatically repair detected issues.
+</objective>
+
+<context>
+@.gpd/STATE.md
+@.gpd/state.json
+@.gpd/config.json
+</context>
+
+<process>
+
+## Step 1: Parse Arguments
+
+Check `$ARGUMENTS` for `--fix` flag.
+
+## Step 2: Run health check
+
+```bash
+if echo "$ARGUMENTS" | grep -q "\-\-fix"; then
+  HEALTH=$(/Users/cwichman/.gpd/venv/bin/python -m gpd.runtime_cli --runtime gemini --config-dir ./.gemini --install-scope local --raw health --fix)
+else
+  HEALTH=$(/Users/cwichman/.gpd/venv/bin/python -m gpd.runtime_cli --runtime gemini --config-dir ./.gemini --install-scope local --raw health)
+fi
+
+if [ $? -ne 0 ]; then
+  echo "ERROR: health check failed: $HEALTH"
+  exit 1
+fi
+```
+
+## Step 3: Parse and present
+
+Parse JSON output containing:
+- `checks`: Array of `{name, status, message, fixed}` where status is "pass", "warn", or "fail"
+- `summary`: Object with `total`, `passed`, `warnings`, `failures`, `fixed`
+
+## Step 4: Display
+
+```
+## Project Health
+
+| Check | Status | Details |
+|-------|--------|---------|
+| {name} | {pass/warn/fail} | {message} |
+| ... | ... | ... |
+
+---
+
+**{passed}/{total} passed** | {warnings} warnings | {failures} failures
+[If --fix was used:] | {fixed} auto-fixed
+```
+
+If there are failures and `--fix` was not used:
+
+```
+Run `/gpd:health --fix` to auto-repair {fixable_count} issue(s).
+```
+
+If all checks pass:
+
+```
+All {total} health checks passed.
+```
+
+</process>
+
+<success_criteria>
+
+- [ ] Health command executed successfully
+- [ ] All checks reported with status
+- [ ] Summary presented (pass/warn/fail counts)
+- [ ] Auto-fix applied if --fix flag present
+- [ ] Clear guidance on how to fix remaining issues
+      </success_criteria>
+'''

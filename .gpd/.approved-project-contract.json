@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "question": "Exhaustive technical comparison of quantum mechanics interpretations focused on the measurement problem, wavefunction collapse, and decoherence.",
+    "in_scope": [
+      "Technical comparison of major interpretations (Copenhagen, Everett, Bohm, GRW, etc.)",
+      "Focus on measurement problem, wavefunction collapse, and decoherence.",
+      "Mathematical consistency with Bell's inequalities as a decisive check."
+    ],
+    "out_of_scope": [
+      "Historical and biographical accounts",
+      "Interpretations involving human consciousness (Wigner's friend, Orch-OR)",
+      "Quantum gravity unification attempts",
+      "Material science of qubit fabrication"
+    ],
+    "unresolved_questions": []
+  },
+  "context_intake": {
+    "must_read_refs": ["Ref-Bell-1964", "Ref-Everett-Thesis"],
+    "must_include_prior_outputs": [],
+    "user_asserted_anchors": ["Bell's 1964 paper", "Everett's original thesis"],
+    "known_good_baselines": ["Mathematical consistency with Bell's inequalities"],
+    "context_gaps": [],
+    "crucial_inputs": ["Structured report for own research"]
+  },
+  "approach_policy": {
+    "formulations": ["Technical comparison of major interpretations"],
+    "allowed_estimator_families": ["Technical comparison"],
+    "forbidden_estimator_families": ["Qualitative summary without mathematical comparison"],
+    "allowed_fit_families": ["Mathematical consistency checks"],
+    "forbidden_fit_families": ["Ignoring Everettian branching"],
+    "stop_and_rethink_conditions": ["If the review fails to provide a rigorous mathematical comparison across all major interpretations."]
+  },
+  "observables": [
+    {
+      "id": "obs-bell",
+      "name": "Mathematical consistency with Bell's inequalities",
+      "kind": "proof_obligation",
+      "definition": "Verification that each interpretation is consistent with Bell's 1964 results."
+    },
+    {
+      "id": "obs-decoherence",
+      "name": "Decoherence reproduction",
+      "kind": "scalar",
+      "definition": "Reproduction of standard decoherence timescales and regimes."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-main",
+      "statement": "Identify which QM interpretations are technically robust with respect to the measurement problem and Bell's inequalities.",
+      "observables": ["obs-bell", "obs-decoherence"],
+      "deliverables": ["deliv-report"],
+      "acceptance_tests": ["test-bell", "test-everett"],
+      "references": ["Ref-Bell-1964", "Ref-Everett-Thesis"]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "deliv-report",
+      "kind": "report",
+      "path": "reports/interpretations-comparison.md",
+      "description": "Exhaustive technical comparison report",
+      "must_contain": ["Mathematical comparison across major interpretations", "Everettian branching analysis", "Bell's inequality consistency check"]
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "id": "test-bell",
+      "subject": "claim-main",
+      "kind": "benchmark",
+      "procedure": "Verify mathematical consistency of each interpretation with Bell's 1964 results.",
+      "pass_condition": "Explicit mathematical proof or reference for each interpretation.",
+      "evidence_required": ["deliv-report", "Ref-Bell-1964"],
+      "automation": "human"
+    },
+    {
+      "id": "test-everett",
+      "subject": "claim-main",
+      "kind": "existence",
+      "procedure": "Ensure Everettian branching is rigorously analyzed and not ignored.",
+      "pass_condition": "Section dedicated to Everettian branching with technical depth.",
+      "evidence_required": ["deliv-report", "Ref-Everett-Thesis"],
+      "automation": "human"
+    }
+  ],
+  "references": [
+    {
+      "id": "Ref-Bell-1964",
+      "kind": "paper",
+      "locator": "Bell, J. S. (1964). On the Einstein Podolsky Rosen paradox. Physics Physique Fizika, 1(3), 195.",
+      "aliases": ["Bell-1964"],
+      "role": "benchmark",
+      "why_it_matters": "Primary anchor for non-locality and realism.",
+      "applies_to": ["claim-main"],
+      "carry_forward_to": ["planning", "execution", "verification", "writing"],
+      "must_surface": true,
+      "required_actions": ["read", "compare", "cite"]
+    },
+    {
+      "id": "Ref-Everett-Thesis",
+      "kind": "paper",
+      "locator": "Everett, H. (1957). 'Relative State' Formulation of Quantum Mechanics. Reviews of Modern Physics, 29(3), 454.",
+      "aliases": ["Everett-1957"],
+      "role": "benchmark",
+      "why_it_matters": "Primary anchor for Many-Worlds and universal wavefunction.",
+      "applies_to": ["claim-main"],
+      "carry_forward_to": ["planning", "execution", "verification", "writing"],
+      "must_surface": true,
+      "required_actions": ["read", "compare", "cite"]
+    }
+  ],
+  "forbidden_proxies": [
+    {
+      "id": "fp-ignoring-everett",
+      "subject": "claim-main",
+      "proxy": "A review that ignores Everettian branching.",
+      "reason": "Would fail the 'exhaustive' and 'technical' requirement."
+    },
+    {
+      "id": "fp-qualitative-only",
+      "subject": "claim-main",
+      "proxy": "A qualitative summary that doesn't provide a rigorous mathematical comparison.",
+      "reason": "Would not count as success for your research needs."
+    }
+  ],
+  "links": [
+    {
+      "id": "link-main",
+      "source": "claim-main",
+      "target": "deliv-report",
+      "relation": "supports",
+      "verified_by": ["test-bell", "test-everett"]
+    }
+  ],
+  "uncertainty_markers": {
+    "weakest_anchors": ["The exactness of Schrodinger evolution"],
+    "unvalidated_assumptions": ["Universal validity of the Born rule", "Preferred basis problem"],
+    "competing_explanations": ["Decoherence vs. Collapse"],
+    "disconfirming_observations": ["Interpretations failing Bell's inequality test while claiming robustness"]
+  }
+}

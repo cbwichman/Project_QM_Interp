@@ -1,0 +1,41 @@
+\section{Axiomatic Foundations and Maudlin's Trilemma}
+
+The measurement problem in quantum mechanics can be formally stated as the mutual inconsistency of three fundamental claims, as identified by Maudlin~\cite{Maudlin1995}:
+\begin{enumerate}
+    \item \textbf{Completeness ($\mathcal{C}$):} The wavefunction $|\psi\rangle$ provides a complete description of the physical state of the system.
+    \item \textbf{Linearity ($\mathcal{L}$):} The wavefunction always evolves according to a linear, deterministic dynamical equation (e.g., the Schr\"odinger equation).
+    \item \textbf{Definiteness ($\mathcal{D}$):} Measurements always yield a single, definite outcome (i.e., the "pointer" ends in a specific state, not a superposition).
+\end{enumerate}
+The logical contradiction $(\mathcal{C} \land \mathcal{L} \land \mathcal{D}) \Rightarrow \perp$ necessitates that any consistent interpretation must reject at least one axiom. We map the major interpretations to this trilemma in Table~\ref{tab:axioms}.
+
+\subsection{Rejection of Linearity ($\mathcal{L}$)}
+Collapse theories resolve the trilemma by modifying the linear dynamics of the wavefunction. The Copenhagen interpretation introduces a phenomenological ``collapse'' via the projection postulate upon measurement by a classical apparatus, breaking the Heisenberg Cut. More rigorously, dynamical collapse models like Ghirardi-Rimini-Weber (GRW)~\cite{GRW1986} replace the Schr\"odinger equation with a stochastic process. The state vector undergoes spontaneous localization via the operator:
+\begin{equation}
+    L_n(\mathbf{x}) = \left( \frac{1}{\pi a^2} \right)^{3/4} \exp\left( -\frac{(\hat{\mathbf{q}} - \mathbf{x}_n)^2}{2a^2} \right) \label{eq:grw_localization}
+\end{equation}
+where $a \approx 10^{-7}$~m is the localization width and $\hat{\mathbf{q}}$ is the position operator. This mechanism ensures macroscopic definiteness while maintaining approximate linearity for microscopic systems.
+
+\subsection{Rejection of Completeness ($\mathcal{C}$)}
+Bohmian mechanics (or pilot-wave theory)~\cite{Bohm1952} maintains both linearity ($\mathcal{L}$) and definiteness ($\mathcal{D}$) by denying that the wavefunction is a complete description. The theory posits a dual ontology $(|\psi\rangle, \mathbf{X})$, where $\mathbf{X}(t)$ represents the definite positions of particles guided by the wavefunction. In natural units ($\hbar = 1$), the particle positions evolve according to the guidance equation:
+\begin{equation}
+    \dot{\mathbf{X}}_i(t) = \frac{1}{m_i} \text{Im} \left. \frac{\nabla_i \psi(\mathbf{q}, t)}{\psi(\mathbf{q}, t)} \right|_{\mathbf{q}=\mathbf{X}} \label{eq:bohm_guidance}
+\end{equation}
+where $\nabla_i$ is the gradient with respect to the $i$-th particle. This ensures a single trajectory is tracked, with the wavefunction acting as a nomological "pilot wave."
+
+\subsection{Rejection of Definiteness ($\mathcal{D}$)}
+The Everettian (Many-Worlds) interpretation~\cite{Everett1957} preserves the universal validity of both completeness ($\mathcal{C}$) and linearity ($\mathcal{L}$), thereby necessitating the rejection of a single definite outcome. Branching occurs via entanglement between the system and the environment/observer, leading to a global state $|\Psi\rangle = \sum_n c_n |\phi_n\rangle_S \otimes |A_n\rangle_A$. All outcomes physically coexist within different branches of the universal wavefunction, and the appearance of collapse is an indexical effect for observers localized within a single branch.
+
+\begin{table}[b]
+\caption{Comparative mapping of quantum interpretations to Maudlin's Trilemma and their respective ontological primitives.}
+\label{tab:axioms}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Interpretation & Primitive & Evolution & Rejected Axiom \\
+\hline
+Copenhagen & Wavefunction $|\psi\rangle$ & Unitary + Projection & Linearity ($\mathcal{L}$) \\
+GRW & Wavefunction $|\psi\rangle$ & Stochastic SDE & Linearity ($\mathcal{L}$) \\
+Bohmian & $(|\psi\rangle, \mathbf{X})$ & Unitary + Guidance & Completeness ($\mathcal{C}$) \\
+Everettian & Universal $|\Psi\rangle$ & Purely Unitary & Definiteness ($\mathcal{D}$) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

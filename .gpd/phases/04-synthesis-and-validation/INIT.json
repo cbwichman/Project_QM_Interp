@@ -1,0 +1,419 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Key                                 ┃ Value                                                                                        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ researcher_model                    │ None                                                                                         │
+│ planner_model                       │ None                                                                                         │
+│ checker_model                       │ None                                                                                         │
+│ research_enabled                    │ True                                                                                         │
+│ plan_checker_enabled                │ True                                                                                         │
+│ commit_docs                         │ True                                                                                         │
+│ autonomy                            │ balanced                                                                                     │
+│ research_mode                       │ balanced                                                                                     │
+│ phase_found                         │ True                                                                                         │
+│ phase_dir                           │ .gpd/phases/04-synthesis-and-validation                                                      │
+│ phase_number                        │ 04                                                                                           │
+│ phase_name                          │ synthesis-and-validation                                                                     │
+│ phase_slug                          │ synthesis-and-validation                                                                     │
+│ padded_phase                        │ 04                                                                                           │
+│ has_research                        │ False                                                                                        │
+│ has_context                         │ False                                                                                        │
+│ has_plans                           │ False                                                                                        │
+│ plan_count                          │ 0                                                                                            │
+│ planning_exists                     │ True                                                                                         │
+│ roadmap_exists                      │ True                                                                                         │
+│ platform                            │ gemini                                                                                       │
+│ project_contract                    │ {"schema_version": 1, "scope": {"question": "Exhaustive technical comparison of quantum      │
+│                                     │ mechanics interpretations focused on the measurement problem, wavefunction collapse, and     │
+│                                     │ decoherence.", "in_scope": ["Technical comparison of major interpretations (Copenhagen,      │
+│                                     │ Everett, Bohm, GRW, etc.)", "Focus on measurement problem, wavefunction collapse, and        │
+│                                     │ decoherence.", "Mathematical consistency with Bell's inequalities as a decisive check."],    │
+│                                     │ "out_of_scope": ["Historical and biographical accounts", "Interpretations involving human    │
+│                                     │ consciousness (Wigner's friend, Orch-OR)", "Quantum gravity unification attempts", "Material │
+│                                     │ science of qubit fabrication"], "unresolved_questions": []}, "context_intake":               │
+│                                     │ {"must_read_refs": ["Ref-Bell-1964", "Ref-Everett-Thesis"], "must_include_prior_outputs":    │
+│                                     │ [], "user_asserted_anchors": ["Bell's 1964 paper", "Everett's original thesis"],             │
+│                                     │ "known_good_baselines": ["Mathematical consistency with Bell's inequalities"],               │
+│                                     │ "context_gaps": [], "crucial_inputs": ["Structured report for own research"]},               │
+│                                     │ "approach_policy": {"formulations": ["Technical comparison of major interpretations"],       │
+│                                     │ "allowed_estimator_families": ["Technical comparison"], "forbidden_estimator_families":      │
+│                                     │ ["Qualitative summary without mathematical comparison"], "allowed_fit_families":             │
+│                                     │ ["Mathematical consistency checks"], "forbidden_fit_families": ["Ignoring Everettian         │
+│                                     │ branching"], "stop_and_rethink_conditions": ["If the review fails to provide a rigorous      │
+│                                     │ mathematical comparison across all major interpretations."]}, "observables": [{"id":         │
+│                                     │ "obs-bell", "name": "Mathematical consistency with Bell's inequalities", "kind":             │
+│                                     │ "proof_obligation", "definition": "Verification that each interpretation is consistent with  │
+│                                     │ Bell's 1964 results.", "regime": null, "units": null}, {"id": "obs-decoherence", "name":     │
+│                                     │ "Decoherence reproduction", "kind": "scalar", "definition": "Reproduction of standard        │
+│                                     │ decoherence timescales and regimes.", "regime": null, "units": null}], "claims": [{"id":     │
+│                                     │ "claim-main", "statement": "Identify which QM interpretations are technically robust with    │
+│                                     │ respect to the measurement problem and Bell's inequalities.", "observables": ["obs-bell",    │
+│                                     │ "obs-decoherence"], "deliverables": ["deliv-report"], "acceptance_tests": ["test-bell",      │
+│                                     │ "test-everett"], "references": ["Ref-Bell-1964", "Ref-Everett-Thesis"]}], "deliverables":    │
+│                                     │ [{"id": "deliv-report", "kind": "report", "path": "reports/interpretations-comparison.md",   │
+│                                     │ "description": "Exhaustive technical comparison report", "must_contain": ["Mathematical      │
+│                                     │ comparison across major interpretations", "Everettian branching analysis", "Bell's           │
+│                                     │ inequality consistency check"]}], "acceptance_tests": [{"id": "test-bell", "subject":        │
+│                                     │ "claim-main", "kind": "benchmark", "procedure": "Verify mathematical consistency of each     │
+│                                     │ interpretation with Bell's 1964 results.", "pass_condition": "Explicit mathematical proof or │
+│                                     │ reference for each interpretation.", "evidence_required": ["deliv-report", "Ref-Bell-1964"], │
+│                                     │ "automation": "human"}, {"id": "test-everett", "subject": "claim-main", "kind": "existence", │
+│                                     │ "procedure": "Ensure Everettian branching is rigorously analyzed and not ignored.",          │
+│                                     │ "pass_condition": "Section dedicated to Everettian branching with technical depth.",         │
+│                                     │ "evidence_required": ["deliv-report", "Ref-Everett-Thesis"], "automation": "human"}],        │
+│                                     │ "references": [{"id": "Ref-Bell-1964", "kind": "paper", "locator": "Bell, J. S. (1964). On   │
+│                                     │ the Einstein Podolsky Rosen paradox. Physics Physique Fizika, 1(3), 195.", "aliases":        │
+│                                     │ ["Bell-1964"], "role": "benchmark", "why_it_matters": "Primary anchor for non-locality and   │
+│                                     │ realism.", "applies_to": ["claim-main"], "carry_forward_to": ["planning", "execution",       │
+│                                     │ "verification", "writing"], "must_surface": true, "required_actions": ["read", "compare",    │
+│                                     │ "cite"]}, {"id": "Ref-Everett-Thesis", "kind": "paper", "locator": "Everett, H. (1957).      │
+│                                     │ 'Relative State' Formulation of Quantum Mechanics. Reviews of Modern Physics, 29(3), 454.",  │
+│                                     │ "aliases": ["Everett-1957"], "role": "benchmark", "why_it_matters": "Primary anchor for      │
+│                                     │ Many-Worlds and universal wavefunction.", "applies_to": ["claim-main"], "carry_forward_to":  │
+│                                     │ ["planning", "execution", "verification", "writing"], "must_surface": true,                  │
+│                                     │ "required_actions": ["read", "compare", "cite"]}], "forbidden_proxies": [{"id":              │
+│                                     │ "fp-ignoring-everett", "subject": "claim-main", "proxy": "A review that ignores Everettian   │
+│                                     │ branching.", "reason": "Would fail the 'exhaustive' and 'technical' requirement."}, {"id":   │
+│                                     │ "fp-qualitative-only", "subject": "claim-main", "proxy": "A qualitative summary that doesn't │
+│                                     │ provide a rigorous mathematical comparison.", "reason": "Would not count as success for your │
+│                                     │ research needs."}], "links": [{"id": "link-main", "source": "claim-main", "target":          │
+│                                     │ "deliv-report", "relation": "supports", "verified_by": ["test-bell", "test-everett"]}],      │
+│                                     │ "uncertainty_markers": {"weakest_anchors": ["The exactness of Schrodinger evolution"],       │
+│                                     │ "unvalidated_assumptions": ["Universal validity of the Born rule", "Preferred basis          │
+│                                     │ problem"], "competing_explanations": ["Decoherence vs. Collapse"],                           │
+│                                     │ "disconfirming_observations": ["Interpretations failing Bell's inequality test while         │
+│                                     │ claiming robustness"]}}                                                                      │
+│ contract_intake                     │ {"must_read_refs": ["Ref-Bell-1964", "Ref-Everett-Thesis"], "must_include_prior_outputs":    │
+│                                     │ [], "user_asserted_anchors": ["Bell's 1964 paper", "Everett's original thesis"],             │
+│                                     │ "known_good_baselines": ["Mathematical consistency with Bell's inequalities"],               │
+│                                     │ "context_gaps": [], "crucial_inputs": ["Structured report for own research"]}                │
+│ effective_reference_intake          │ {"must_read_refs": ["Ref-Bell-1964", "Ref-Everett-Thesis"], "must_include_prior_outputs":    │
+│                                     │ [], "user_asserted_anchors": ["Bell's 1964 paper", "Everett's original thesis"],             │
+│                                     │ "known_good_baselines": ["Mathematical consistency with Bell's inequalities"],               │
+│                                     │ "context_gaps": [], "crucial_inputs": ["Structured report for own research"]}                │
+│ derived_active_references           │ []                                                                                           │
+│ derived_active_reference_count      │ 0                                                                                            │
+│ active_references                   │ [{"id": "Ref-Bell-1964", "kind": "paper", "locator": "Bell, J. S. (1964). On the Einstein    │
+│                                     │ Podolsky Rosen paradox. Physics Physique Fizika, 1(3), 195.", "aliases": ["Bell-1964"],      │
+│                                     │ "role": "benchmark", "why_it_matters": "Primary anchor for non-locality and realism.",       │
+│                                     │ "applies_to": ["claim-main"], "carry_forward_to": ["planning", "execution", "verification",  │
+│                                     │ "writing"], "must_surface": true, "required_actions": ["read", "compare", "cite"],           │
+│                                     │ "source_kind": "project_contract", "source_artifacts": []}, {"id": "Ref-Everett-Thesis",     │
+│                                     │ "kind": "paper", "locator": "Everett, H. (1957). 'Relative State' Formulation of Quantum     │
+│                                     │ Mechanics. Reviews of Modern Physics, 29(3), 454.", "aliases": ["Everett-1957"], "role":     │
+│                                     │ "benchmark", "why_it_matters": "Primary anchor for Many-Worlds and universal wavefunction.", │
+│                                     │ "applies_to": ["claim-main"], "carry_forward_to": ["planning", "execution", "verification",  │
+│                                     │ "writing"], "must_surface": true, "required_actions": ["read", "compare", "cite"],           │
+│                                     │ "source_kind": "project_contract", "source_artifacts": []}]                                  │
+│ active_reference_count              │ 2                                                                                            │
+│ selected_protocol_bundle_ids        │ []                                                                                           │
+│ protocol_bundle_count               │ 0                                                                                            │
+│ protocol_bundle_verifier_extensions │ []                                                                                           │
+│ protocol_bundle_context             │ ## Selected Protocol Bundles                                                                 │
+│                                     │ - Usage contract: additive specialized guidance only. Bundles do not replace the approved    │
+│                                     │ contract, required anchors, acceptance tests, or decisive evidence obligations.              │
+│                                     │ - None selected from project metadata. Fall back to shared protocols and on-demand routing.  │
+│ active_reference_context            │ ## Active Reference Registry                                                                 │
+│                                     │ - [Ref-Bell-1964] Bell, J. S. (1964). On the Einstein Podolsky Rosen paradox. Physics        │
+│                                     │ Physique Fizika, 1(3), 195. | kind: paper | role: benchmark | must surface | actions: read,  │
+│                                     │ compare, cite | applies_to: claim-main | carry forward: planning, execution, verification,   │
+│                                     │ writing | why: Primary anchor for non-locality and realism.                                  │
+│                                     │ - [Ref-Everett-Thesis] Everett, H. (1957). 'Relative State' Formulation of Quantum           │
+│                                     │ Mechanics. Reviews of Modern Physics, 29(3), 454. | kind: paper | role: benchmark | must     │
+│                                     │ surface | actions: read, compare, cite | applies_to: claim-main | carry forward: planning,   │
+│                                     │ execution, verification, writing | why: Primary anchor for Many-Worlds and universal         │
+│                                     │ wavefunction.                                                                                │
+│                                     │                                                                                              │
+│                                     │ ## Carry-Forward Inputs                                                                      │
+│                                     │ ### Must-Read References                                                                     │
+│                                     │ - [Ref-Bell-1964] Bell, J. S. (1964). On the Einstein Podolsky Rosen paradox. Physics        │
+│                                     │ Physique Fizika, 1(3), 195. | actions: read, compare, cite | role: benchmark                 │
+│                                     │ - [Ref-Everett-Thesis] Everett, H. (1957). 'Relative State' Formulation of Quantum           │
+│                                     │ Mechanics. Reviews of Modern Physics, 29(3), 454. | actions: read, compare, cite | role:     │
+│                                     │ benchmark                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ### Prior Outputs and Baselines                                                              │
+│                                     │ - None confirmed yet.                                                                        │
+│                                     │ - Baseline: Mathematical consistency with Bell's inequalities                                │
+│                                     │ - Crucial input: Structured report for own research                                          │
+│                                     │                                                                                              │
+│                                     │ ### User-Asserted Anchors and Gaps                                                           │
+│                                     │ - Anchor: Bell's 1964 paper                                                                  │
+│                                     │ - Anchor: Everett's original thesis                                                          │
+│                                     │                                                                                              │
+│                                     │ ## Reference Artifacts Available                                                             │
+│                                     │ - No literature-review or research-map anchor artifacts found yet.                           │
+│ literature_review_files             │ []                                                                                           │
+│ literature_review_count             │ 0                                                                                            │
+│ research_map_reference_files        │ []                                                                                           │
+│ research_map_reference_count        │ 0                                                                                            │
+│ reference_artifact_files            │ []                                                                                           │
+│ reference_artifacts_content         │ None                                                                                         │
+│ state_content                       │ # Research State                                                                             │
+│                                     │                                                                                              │
+│                                     │ ## Project Reference                                                                         │
+│                                     │                                                                                              │
+│                                     │ See: .gpd/PROJECT.md                                                                         │
+│                                     │                                                                                              │
+│                                     │ **Core research question:** [Not set]                                                        │
+│                                     │ **Current focus:** [Not set]                                                                 │
+│                                     │                                                                                              │
+│                                     │ ## Current Position                                                                          │
+│                                     │                                                                                              │
+│                                     │ **Current Phase:** 04                                                                        │
+│                                     │ **Current Phase Name:** synthesis-and-validation                                             │
+│                                     │ **Total Phases:** 4                                                                          │
+│                                     │ **Current Plan:** 04-01                                                                      │
+│                                     │ **Total Plans in Phase:** —                                                                  │
+│                                     │ **Status:** Ready for Phase 04 Planning                                                      │
+│                                     │ **Last Activity:** Completed Phase 03                                                        │
+│                                     │                                                                                              │
+│                                     │ **Progress:** [██████████] 100% (of completed phases)                                        │
+│                                     │                                                                                              │
+│                                     │ ## Active Calculations                                                                       │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ## Intermediate Results                                                                      │
+│                                     │                                                                                              │
+│                                     │ - **Bell Consistency:** All 4 interpretations shown to recover CHSH violations $|S| \approx  │
+│                                     │ 2.8$.                                                                                        │
+│                                     │ - **No-Communication:** Verified analytically and numerically for all models.                │
+│                                     │ - **Preferred Basis:** Resolved via decoherence/einselection; mapped fundamental vs emergent │
+│                                     │ bases.                                                                                       │
+│                                     │                                                                                              │
+│                                     │ ## Open Questions                                                                            │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ## Performance Metrics                                                                       │
+│                                     │                                                                                              │
+│                                     │ | Label | Duration | Tasks | Files |                                                         │
+│                                     │ | ----- | -------- | ----- | ----- |                                                         │
+│                                     │ | Phase 01 P01-01 | 15 | 2 tasks | - files |                                                 │
+│                                     │ | Phase 01 P01-02 | 25 | 3 tasks | - files |                                                 │
+│                                     │ | Phase 02 P01 | 45 min | 2 tasks | 2 files |                                                │
+│                                     │ | Phase 02 P02 | 45 min | 2 tasks | 2 files |                                                │
+│                                     │ | Phase 02 P03 | 45 min | 2 tasks | 3 files |                                                │
+│                                     │ | Phase 02 P04 | 45 min | 2 tasks | 4 files |                                                │
+│                                     │ | Phase 03 P01 | 45 min | 2 tasks | 3 files |                                                │
+│                                     │ | Phase 03 P02 | 45 min | 2 tasks | 3 files |                                                │
+│                                     │ | Phase 03 P03 | 35 min | 2 tasks | 1 files |                                                │
+│                                     │                                                                                              │
+│                                     │ ## Accumulated Context                                                                       │
+│                                     │                                                                                              │
+│                                     │ ### Decisions                                                                                │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ### Active Approximations                                                                    │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ **Convention Lock:**                                                                         │
+│                                     │                                                                                              │
+│                                     │ - Metric signature: mostly-minus                                                             │
+│                                     │ - Fourier convention: 2pi_in_dk                                                              │
+│                                     │ - Natural units: hbar=c=1                                                                    │
+│                                     │ - Gauge choice: Lorenz                                                                       │
+│                                     │ - Regularization scheme: dimensional_regularization                                          │
+│                                     │ - Renormalization scheme: MS-bar                                                             │
+│                                     │ - Coordinate system: Cartesian                                                               │
+│                                     │ - Spin basis: z-axis                                                                         │
+│                                     │ - State normalization: normalized_to_unity                                                   │
+│                                     │ - Coupling convention: e_positive                                                            │
+│                                     │ - Index positioning: Greek: 0..3, Latin: 1..3                                                │
+│                                     │ - Time ordering: Dyson                                                                       │
+│                                     │ - Commutation convention: canonical                                                          │
+│                                     │ - Levi-Civita sign: epsilon_0123 = +1                                                        │
+│                                     │ - Generator normalization: trace_half                                                        │
+│                                     │ - Covariant derivative sign: plus_ieA                                                        │
+│                                     │ - Gamma matrix convention: Dirac                                                             │
+│                                     │ - Creation/annihilation order: normal_ordered                                                │
+│                                     │                                                                                              │
+│                                     │ ### Propagated Uncertainties                                                                 │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ### Pending Todos                                                                            │
+│                                     │                                                                                              │
+│                                     │ None yet.                                                                                    │
+│                                     │                                                                                              │
+│                                     │ ### Blockers/Concerns                                                                        │
+│                                     │                                                                                              │
+│                                     │ None                                                                                         │
+│                                     │                                                                                              │
+│                                     │ ## Session Continuity                                                                        │
+│                                     │                                                                                              │
+│                                     │ **Last session:** —                                                                          │
+│                                     │ **Stopped at:** —                                                                            │
+│                                     │ **Resume file:** —                                                                           │
+│                                     │                                                                                              │
+│ roadmap_content                     │ # Roadmap: Technical Comparison of QM Interpretations                                        │
+│                                     │                                                                                              │
+│                                     │ ## Overview                                                                                  │
+│                                     │                                                                                              │
+│                                     │ This research roadmap details the steps for a technical comparison of major quantum          │
+│                                     │ mechanics interpretations. The phases focus on establishing a unified mathematical           │
+│                                     │ framework, analyzing the axiomatic foundations, performing consistency checks with Bell's    │
+│                                     │ inequalities, and validating the final comparison.                                           │
+│                                     │                                                                                              │
+│                                     │ ## Phases                                                                                    │
+│                                     │                                                                                              │
+│                                     │ -  **Phase 1: Axiomatic Foundation** - Establish a unified framework and identify the core   │
+│                                     │ axioms of each interpretation.                                                               │
+│                                     │ -  **Phase 2: Formalism and Paradoxes** - Formulate Bell's inequalities and the EPR paradox  │
+│                                     │ for all interpretations.                                                                     │
+│                                     │ -  **Phase 3: Technical Comparison** - Perform mathematical consistency checks with Bell     │
+│                                     │ (1964) and analyze the preferred basis problem.                                              │
+│                                     │ - [ ] **Phase 4: Synthesis and Validation** - Synthesize the findings and validate results   │
+│                                     │ against the Everettian branching anchor.                                                     │
+│                                     │                                                                                              │
+│                                     │ ## Phase Details                                                                             │
+│                                     │                                                                                              │
+│                                     │ ### Phase 1: Axiomatic Foundation                                                            │
+│                                     │                                                                                              │
+│                                     │ **Goal:** Establish a unified mathematical framework and identify core axioms.               │
+│                                     │ **Plans:** 2 plans                                                                           │
+│                                     │ **Depends on:** Nothing (first phase)                                                        │
+│                                     │ **Requirements:** [DERV-01, DERV-02]                                                         │
+│                                     │ **Success Criteria:**                                                                        │
+│                                     │ 1. Unified mathematical framework documented.                                                │
+│                                     │ 2. Complete axiomatic list for Copenhagen, Everett, Bohm, and GRW.                           │
+│                                     │                                                                                              │
+│                                     │ ### Phase 2: Formalism and Paradoxes                                                         │
+│                                     │                                                                                              │
+│                                     │ **Goal:** Formulate paradoxes within each interpretation's formalism.                        │
+│                                     │ **Depends on:** Phase 1                                                                      │
+│                                     │ **Requirements:** [DERV-03, CALC-03]                                                         │
+│                                     │ **Success Criteria:**                                                                        │
+│                                     │ 1. Bell's inequalities formulated in each interpretation.                                    │
+│                                     │ 2. Derivation/assumption status of the Born rule identified for each interpretation.         │
+│                                     │                                                                                              │
+│                                     │ ### Phase 3: Technical Comparison                                                            │
+│                                     │                                                                                              │
+│                                     │ **Goal:** Perform consistency checks and evaluate decoherence effects.                       │
+│                                     │ **Depends on:** Phase 2                                                                      │
+│                                     │ **Requirements:** [CALC-01, CALC-02]                                                         │
+│                                     │ **Success Criteria:**                                                                        │
+│                                     │ 1. Consistency proof/disproof with Bell-1964 completed.                                      │
+│                                     │ 2. Preferred basis problem evaluated for each interpretation.                                │
+│                                     │                                                                                              │
+│                                     │ ### Phase 4: Synthesis and Validation                                                        │
+│                                     │                                                                                              │
+│                                     │ **Goal:** Synthesize the report and validate against anchors.                                │
+│                                     │ **Depends on:** Phase 3                                                                      │
+│                                     │ **Requirements:** [VALD-01, VALD-02]                                                         │
+│                                     │ **Success Criteria:**                                                                        │
+│                                     │ 1. Structured report drafted with technical depth.                                           │
+│                                     │ 2. Everett branching analysis verified as robust and technically complete.                   │
+│                                     │                                                                                              │
+│                                     │ ## Progress                                                                                  │
+│                                     │                                                                                              │
+│                                     │ | Phase | Plans Complete | Status | Completed |                                              │
+│                                     │ | ----- | -------------- | ------- | ---------- |                                            │
+│                                     │ | 1 | 2/2 | Complete | 2026-03-15 |                                                          │
+│                                     │ | 2 | 4/4 | Complete | 2026-03-15 |                                                          │
+│                                     │ | 3 | 3/3 | Complete | 2026-03-15 |                                                          │
+│                                     │ | 4 | 0/TBD | Not started | - |                                                              │
+│                                     │                                                                                              │
+│                                     │ Plans for Phase 1:                                                                           │
+│                                     │ -  01-01-PLAN.md -- Unified Mathematical Framework & Measurement Problem                     │
+│                                     │ -  01-02-PLAN.md -- Axiomatic Mapping of Interpretations                                     │
+│                                     │                                                                                              │
+│                                     │ Plans for Phase 2:                                                                           │
+│                                     │ -  02-01-PLAN.md -- CHSH and GHZ Paradox Standard Baseline                                   │
+│                                     │ -  02-02-PLAN.md -- Everettian Locality and Heisenberg Descriptors                           │
+│                                     │ -  02-03-PLAN.md -- Bohmian Guidance and GRW Spontaneous Collapse                            │
+│                                     │ -  02-04-PLAN.md -- Born Rule Status and Phase Synthesis                                     │
+│                                     │                                                                                              │
+│                                     │ Plans for Phase 3:                                                                           │
+│                                     │ -  03-01-PLAN.md -- Bell Consistency and No-Communication Verification                       │
+│                                     │ -  03-02-PLAN.md -- Preferred Basis Problem and Decoherence Scaling                          │
+│                                     │ -  03-03-PLAN.md -- Technical Comparison Synthesis and Ranking                               │
+│                                     │                                                                                              │
+│ requirements_content                │ # Requirements: QM Interpretations Technical Comparison                                      │
+│                                     │                                                                                              │
+│                                     │ **Defined:** 2026-03-15                                                                      │
+│                                     │ **Core Research Question:** Which QM interpretations are technically robust against Bell's   │
+│                                     │ theorem and the measurement problem?                                                         │
+│                                     │                                                                                              │
+│                                     │ ## Primary Requirements                                                                      │
+│                                     │                                                                                              │
+│                                     │ ### Derivations/Analysis                                                                     │
+│                                     │                                                                                              │
+│                                     │ - [ ] **DERV-01**: Formulate the measurement problem in a unified mathematical framework for │
+│                                     │ comparison.                                                                                  │
+│                                     │ - [ ] **DERV-02**: Identify the axiomatic basis of each interpretation (Copenhagen,          │
+│                                     │ Many-Worlds, Bohmian Mechanics, GRW).                                                        │
+│                                     │ - [ ] **DERV-03**: Formulate Bell's inequalities and the EPR paradox within each             │
+│                                     │ interpretation's formalism.                                                                  │
+│                                     │                                                                                              │
+│                                     │ ### Calculations/Checks                                                                      │
+│                                     │                                                                                              │
+│                                     │ - [ ] **CALC-01**: Perform consistency check for each interpretation with the 1964 Bell's    │
+│                                     │ Theorem.                                                                                     │
+│                                     │ - [ ] **CALC-02**: Evaluate the "Preferred Basis Problem" in the context of decoherence for  │
+│                                     │ each interpretation.                                                                         │
+│                                     │ - [ ] **CALC-03**: Verify if the Born rule is a derived or assumed result in each            │
+│                                     │ interpretation.                                                                              │
+│                                     │                                                                                              │
+│                                     │ ### Validations                                                                              │
+│                                     │                                                                                              │
+│                                     │ - [ ] **VALD-01**: Verify that Everettian branching is not ignored in the Many-Worlds        │
+│                                     │ analysis.                                                                                    │
+│                                     │ - [ ] **VALD-02**: Confirm consistency of all interpretations with non-relativistic          │
+│                                     │ Schrödinger evolution limits.                                                                │
+│                                     │                                                                                              │
+│                                     │ ## Follow-up Requirements                                                                    │
+│                                     │                                                                                              │
+│                                     │ ### Extended Analysis                                                                        │
+│                                     │                                                                                              │
+│                                     │ - **EXTD-01**: Extend the comparison to Quantum Field Theory (QFT) interpretations.          │
+│                                     │ - **EXTD-02**: Evaluate experimental prospects for differentiating interpretations.          │
+│                                     │                                                                                              │
+│                                     │ ## Out of Scope                                                                              │
+│                                     │                                                                                              │
+│                                     │ | Topic | Reason |                                                                           │
+│                                     │ | ----- | ------ |                                                                           │
+│                                     │ | Historical accounts | Focus is technical comparison |                                      │
+│                                     │ | Consciousness | Not a technical/physical anchor in this scope |                            │
+│                                     │ | Qubit fabrication | Material science irrelevant to interpretations |                       │
+│                                     │                                                                                              │
+│                                     │ ## Accuracy and Validation Criteria                                                          │
+│                                     │                                                                                              │
+│                                     │ | Requirement | Accuracy Target | Validation Method |                                        │
+│                                     │ | ----------- | --------------- | ----------------- |                                        │
+│                                     │ | CALC-01 | Binary (Consistent/Inconsistent) | Proof-based comparison with Bell (1964) |     │
+│                                     │ | VALD-01 | Qualitative robustness | Verification of Everett (1957) thesis anchors |         │
+│                                     │                                                                                              │
+│                                     │ ## Contract Coverage                                                                         │
+│                                     │                                                                                              │
+│                                     │ | Requirement | Decisive Output / Deliverable | Anchor / Benchmark / Reference | Prior       │
+│                                     │ Inputs / Baselines | False Progress To Reject |                                              │
+│                                     │ | ----------- | ----------------------------- | ------------------------------ |             │
+│                                     │ ------------------------ | ------------------------ |                                        │
+│                                     │ | CALC-01 | Bell's consistency proof | Bell-1964 | None | Qualitative match only |           │
+│                                     │ | VALD-01 | Everett branching analysis | Everett-1957 | None | Ignoring branching |          │
+│                                     │                                                                                              │
+│                                     │ ## Traceability                                                                              │
+│                                     │                                                                                              │
+│                                     │ | Requirement | Phase | Status |                                                             │
+│                                     │ | ----------- | ----- | ------ |                                                             │
+│                                     │ | DERV-01 | Phase 1 | Planned |                                                              │
+│                                     │ | DERV-02 | Phase 1 | Planned |                                                              │
+│                                     │ | DERV-03 | Phase 2 | Planned |                                                              │
+│                                     │ | CALC-01 | Phase 3 | Planned |                                                              │
+│                                     │ | CALC-02 | Phase 3 | Planned |                                                              │
+│                                     │ | CALC-03 | Phase 2 | Planned |                                                              │
+│                                     │ | VALD-01 | Phase 4 | Planned |                                                              │
+│                                     │ | VALD-02 | Phase 4 | Planned |                                                              │
+│                                     │                                                                                              │
+│                                     │ ---                                                                                          │
+│                                     │                                                                                              │
+│                                     │ _Last updated: 2026-03-15 after initial definition_                                          │
+│                                     │                                                                                              │
+│ context_content                     │ None                                                                                         │
+│ research_content                    │ None                                                                                         │
+│ verification_content                │ None                                                                                         │
+│ validation_content                  │ None                                                                                         │
+└─────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘

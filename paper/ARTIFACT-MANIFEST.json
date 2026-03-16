@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "paper_title": "A Technical Comparison of Quantum Mechanics Interpretations: Axiomatic Foundations and Technical Robustness",
+  "journal": "prl",
+  "created_at": "2026-03-16T01:01:30.634428+00:00",
+  "artifacts": [
+    {
+      "artifact_id": "tex-paper",
+      "category": "tex",
+      "path": "main.tex",
+      "sha256": "5bbce35ecf4a2fb1c8bc5714b06ed342b7e56ec207e4de17951985fae5c264dd",
+      "produced_by": "build_paper:render_tex",
+      "sources": [],
+      "metadata": {
+        "journal": "prl",
+        "section_count": 6,
+        "appendix_count": 1,
+        "figure_count": 1
+      }
+    },
+    {
+      "artifact_id": "figure-fig:purity",
+      "category": "figure",
+      "path": "figures/purity_decay.pdf",
+      "sha256": "8ae20d6cbd3cf9eeb659efddc4db9f4113253e422d9375af0eedf05d31899364",
+      "produced_by": "build_paper:prepare_figures",
+      "sources": [
+        {
+          "path": "/Users/cwichman/Documents/GPD/Project_QM_Interp/paper/figures/purity_decay.pdf",
+          "role": "source-figure"
+        }
+      ],
+      "metadata": {
+        "label": "fig:purity",
+        "caption_length": 129,
+        "double_column": false
+      }
+    }
+  ]
+}
