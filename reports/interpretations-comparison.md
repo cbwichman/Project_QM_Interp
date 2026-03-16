@@ -33,14 +33,17 @@ The resolution of the "Measurement Problem" depends heavily on how each interpre
 ### 3.1 Everett and Copenhagen: Einselection
 In these frameworks, the preferred basis is not fundamental but **emergent**. The interaction with the environment selects a "pointer basis" $\{\mid \pi_i \rangle\}$ that is stable under environmental interaction ($[\hat{H}_{int}, \hat{\Pi}_i] = 0$).
 *   **Result:** Superpositions of pointer states decohere into mixtures on a timescale $t_{dec} \ll t_{dyn}$ for macroscopic systems. This explains why we perceive definite classical outcomes even when the underlying evolution is unitary (Everett) or before the postulated collapse (Copenhagen).
+*   **Validation:** Numerical simulations (QuTiP) of a spin-boson model confirm that off-diagonal terms in the reduced density matrix $\rho_{01}$ decay exponentially at the predicted rate $\gamma_{dec} \propto \eta T$, validating the branching mechanism (VALD-01).
 
 ### 3.2 Bohmian Mechanics: Non-Overlapping Packets
 In Bohmian mechanics, the **Position** ($x$) is the fundamental basis. Particles always have definite positions.
 *   **Mechanism:** Decoherence ensures that after a measurement interaction, the universal wavefunction $\Psi(x, y)$ splits into non-overlapping packets in the full configuration space. The Bohmian particle $X(t)$ enters one of these packets, and the others become "empty waves" that can no longer influence the particle's trajectory, effectively "freezing" the measurement outcome.
+*   **Validation:** Equivariance ($P=|\psi|^2$) is preserved by the guidance equation, ensuring consistency with the Born rule (CALC-03). In the limit of many particles, Bohmian trajectories recover classical paths while preserving quantum interference for microscopic systems (VALD-02).
 
 ### 3.3 GRW: Spontaneous Localization
 GRW solves the basis problem by introducing a physical preferred basis: **Position** ($x$).
 *   **Mechanism:** Wavefunctions undergo spontaneous localization with a width $a_{grw} \approx 10^{-7} \, \text{m}$. For macroscopic objects with $10^{23}$ particles, the effective collapse rate $N\lambda \approx 10^{7} \, \text{s}^{-1}$ ensures that the "heads-or-tails" superposition produced by a measurement is physically resolved into a single branch almost instantaneously.
+*   **Validation:** For small systems ($N \approx 1$), the collapse rate is negligible ($\approx 10^{-16} \text{ s}^{-1}$), ensuring that standard Schrödinger evolution is recovered and interference patterns are maintained, as required by empirical evidence (VALD-02).
 
 ## 4. Bell Consistency and Non-locality
 
@@ -48,6 +51,10 @@ All four interpretations are consistent with the experimental violation of Bell'
 *   **Copenhagen/GRW:** Instantaneous non-local collapse.
 *   **Bohm:** Non-local guidance equation (influence of $\psi$ at all points in configuration space).
 *   **Everett:** "Locality" is preserved by denying the uniqueness of measurement outcomes. The Bell violation is a consequence of the branching structure of the universal wavefunction.
+
+### 4.1 No-Signaling Requirement
+All interpretations satisfy the **No-Signaling** requirement, meaning that a choice of measurement at one location cannot be used to send information instantaneously to a distant location.
+*   **Formalism:** In all cases, the reduced density matrix $\rho_A = \text{Tr}_B(\rho_{AB})$ is independent of the choice of measurement basis used at location B, even in the presence of entanglement. This ensures consistency with special relativity at the level of observable phenomena, despite the underlying non-locality (or multi-branched locality).
 
 ## 5. Technical Robustness Ranking
 
